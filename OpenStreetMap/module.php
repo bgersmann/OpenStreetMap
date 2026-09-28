@@ -22,8 +22,9 @@ class OpenStreetMap extends IPSModule
         //Never delete this line!
         parent::Create();
 
-        // Set visualization type to 1, as we want to offer HTML
-        $this->SetVisualizationType(1);
+        // Visualisierungstyp 2 (ab Symcon 9.1): HTML-SDK in der normalen
+        // Kachel und im Vollbild anzeigen.
+        $this->SetVisualizationType(defined('INSTANCE_VISUALIZATION_TYPE_HTML_FULLSCREEN') ? INSTANCE_VISUALIZATION_TYPE_HTML_FULLSCREEN : 2);
 
         $this->RegisterPropertyInteger('LocationControlID', 0);
         $this->RegisterPropertyInteger('MapZoom', 13);

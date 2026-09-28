@@ -4,9 +4,9 @@
     "author": "BGersmann",
     "url": "https://symcon.de",
     "compatibility": {
-        "version": "8.2"
+        "version": "9.1"
     },
-    "version": "1.0",
-    "build": 202602041719,
-    "date": 1770221946
+    "version": "1.1",
+    "build": 202609281152,
+    "date": 1790589141
 }
