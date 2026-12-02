@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 // CLASS OpenStreetMap
-class OpenStreetMap extends IPSModule
+class OpenStreetMap extends IPSModuleStrict
 {
     private const ARCHIVE_MODULE_GUID = '{43192F0B-135B-4CE7-A0A7-1475603F3060}';
     private const ICON_KEYS = ['car', 'firestation', 'hospital', 'police', 'parking', 'school', 'post', 'restaurant', 'viewpoint', 'information', 'dog', 'pin'];
@@ -17,7 +17,7 @@ class OpenStreetMap extends IPSModule
      * In contrast to Construct, this function is called only once when creating the instance and starting IP-Symcon.
      * Therefore, status variables and module properties which the module requires permanently should be created here.
      */
-    public function Create()
+    public function Create(): void
     {
         //Never delete this line!
         parent::Create();
@@ -43,7 +43,7 @@ class OpenStreetMap extends IPSModule
      * This function is called when deleting the instance during operation and when updating via "Module Control".
      * The function is not called when exiting IP-Symcon.
      */
-    public function Destroy()
+    public function Destroy(): void
     {
         parent::Destroy();
     }
@@ -51,7 +51,7 @@ class OpenStreetMap extends IPSModule
     /**
      * Is executed when "Apply" is pressed on the configuration page and immediately after the instance has been created.
      */
-    public function ApplyChanges()
+    public function ApplyChanges(): void
     {
         parent::ApplyChanges();
 
@@ -65,7 +65,7 @@ class OpenStreetMap extends IPSModule
         $this->SetStatus(102);
     }
 
-    public function MessageSink($TimeStamp, $SenderID, $Message, $Data)
+    public function MessageSink(int $TimeStamp, int $SenderID, int $Message, array $Data): void
     {
         parent::MessageSink($TimeStamp, $SenderID, $Message, $Data);
 
@@ -89,7 +89,7 @@ class OpenStreetMap extends IPSModule
     /**
      * Receives actions from the visualization (requestAction in module.html).
      */
-    public function RequestAction($Ident, $Value)
+    public function RequestAction(string $Ident, mixed $Value): void
     {
         if ($Ident === 'DebugLog') {
             $this->SendDebug('Visu', (string)$Value, 0);
@@ -102,7 +102,7 @@ class OpenStreetMap extends IPSModule
     /**
      * If the HTML-SDK is to be used, this function must be overwritten in order to return the HTML content.
      */
-    public function GetVisualizationTile()
+    public function GetVisualizationTile(): string
     {
         // Add a script to set the values when loading, analogous to changes at runtime
         // The payload is encoded here so it can be injected safely into the HTML

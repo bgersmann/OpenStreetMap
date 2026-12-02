@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>OpenStreetMap Übersicht</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,6 +55,7 @@
             left: 14px;
             z-index: 999;
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             gap: 8px;
             padding: 10px 12px;
@@ -77,6 +79,39 @@
             color: var(--muted);
             font-size: 13px;
             white-space: nowrap;
+        }
+
+        /* Schmale Hochformat-Displays: Auswahl über die volle Breite,
+           Navigation und Status umbrechend darunter, nichts abgeschnitten. */
+        @media (max-width: 520px) {
+            #historyControls {
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+                max-width: none;
+            }
+
+            #historyPointSelect {
+                flex: 1 1 100%;
+                width: 100%;
+                min-width: 0;
+                max-width: none;
+                font-size: 16px;
+            }
+
+            #historyPrev,
+            #historyNext {
+                min-width: 40px;
+                min-height: 36px;
+                font-size: 16px;
+            }
+
+            #historyStatus {
+                flex: 1 1 auto;
+                min-width: 0;
+                white-space: normal;
+                line-height: 1.35;
+            }
         }
 
         .leaflet-container {
